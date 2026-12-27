@@ -122,7 +122,11 @@ tr:hover td { background: rgba(245, 158, 11, 0.05); }
 
 .graph-placeholder { background: var(--surface); border: 1px dashed var(--border); border-radius: 8px; padding: 40px 20px; text-align: center; color: #d97706; font-size: 12px; }
 
-.empty-state { text-align: center; color: #9a6b1e; padding: 30px; font-size: 12.5px; }
+.empty-state { text-align: center; color: #9a6b1e; padding: 40px; font-size: 13px; }
+
+.graph-caption { text-align: center; color: #d97706; font-size: 12px; margin-top: 10px; font-family: Consolas, monospace; }
+
+#graphCanvas { background: #050301; border: 1px solid var(--border); border-radius: 8px; display: block; margin: 0 auto; }
 
 /* KPI row */
 .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 24px; }
@@ -142,4 +146,5 @@ tr:hover td { background: rgba(245, 158, 11, 0.05); }
   .topbar { flex-direction: column; align-items: flex-start; }
   .stats { justify-content: space-between; width: 100%; margin-top: 8px; }
   .hero h2 { font-size: 20px; }
+  #graphCanvas { width: 100%; height: 400px; }
 }
