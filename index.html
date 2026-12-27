@@ -87,10 +87,13 @@ async function init() {
   const kpiRow = document.getElementById("kpiRow");
   let kpiHtml = "";
   for (const c of COURSES) {
-    const hm = hmBySubj.get(c.id) || [];
-    const fm = fmBySubj.get(c.id) || [];
-    const sm = smBySubj.get(c.id) || [];
-    const totalItems = hm.length + fm.length + sm.length;
+    const hm = hmBySubj.get(c.id);
+    const fm = fmBySubj.get(c.id);
+    const sm = smBySubj.get(c.id);
+    const hmCount = (hm && hm.items) ? hm.items.length : 0;
+    const fmCount = (fm && fm.items) ? fm.items.length : 0;
+    const smCount = sm ? 1 : 0;
+    const totalItems = hmCount + fmCount + smCount;
     kpiHtml += `
       <div class="kpi-card">
         <div class="k-label">${c.code}</div>
@@ -105,18 +108,21 @@ async function init() {
   const grid = document.getElementById("courseGrid");
   let cardsHtml = "";
   for (const c of COURSES) {
-    const hm = hmBySubj.get(c.id) || [];
-    const fm = fmBySubj.get(c.id) || [];
-    const sm = smBySubj.get(c.id) || [];
+    const hm = hmBySubj.get(c.id);
+    const fm = fmBySubj.get(c.id);
+    const sm = smBySubj.get(c.id);
+    const hmCount = (hm && hm.items) ? hm.items.length : 0;
+    const fmCount = (fm && fm.items) ? fm.items.length : 0;
+    const smCount = sm ? 1 : 0;
     cardsHtml += `
       <a href="subjects/${c.id}.html" class="course-card">
         <div class="card-body">
           <span class="course-code">${c.code}</span>
           <h3 class="course-title">${c.title}</h3>
           <div class="course-stats">
-            <span class="stat"><span class="stat-num">${hm.length}</span> PYQ</span>
-            <span class="stat"><span class="stat-num">${fm.length}</span> Formula</span>
-            <span class="stat"><span class="stat-num">${sm.length}</span> Summary</span>
+            <span class="stat"><span class="stat-num">${hmCount}</span> PYQ</span>
+            <span class="stat"><span class="stat-num">${fmCount}</span> Formula</span>
+            <span class="stat"><span class="stat-num">${smCount}</span> Summary</span>
           </div>
         </div>
       </a>
