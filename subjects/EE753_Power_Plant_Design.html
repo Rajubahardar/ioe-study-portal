@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EE 753 — Power Plant Design | IOE Study Dashboard</title>
+<link rel="stylesheet" href="../static/css/style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>EE 753 — Power Plant Design</h1>
+    <p>IOE 8th Semester &bull; Free study materials</p>
+  </div>
+  <a href="../index.html" class="back-btn">← All Subjects</a>
+</header>
+
+<main class="container">
+  <div class="subject-header">
+    <h2>Power Plant Design</h2>
+    <span class="badge">1 concepts in graph</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('heatmap')">PYQ Heatmap</button>
+    <button class="tab-btn" onclick="showTab('formulas')">Formula Vault</button>
+    <button class="tab-btn" onclick="showTab('summaries')">Summaries</button>
+    <button class="tab-btn" onclick="showTab('graph')">Concept Graph</button>
+  </div>
+
+  <div id="tab-heatmap" class="tab-content active">
+    <h3>Chapter-wise PYQ Heatmap</h3>
+    <div class='empty-state'>No PYQ heatmap data yet for this subject.</div>
+  </div>
+
+  <div id="tab-formulas" class="tab-content">
+    <h3>Formula Vault</h3>
+    <div class='empty-state'>No formulas extracted yet for this subject.</div>
+  </div>
+
+  <div id="tab-summaries" class="tab-content">
+    <h3>Master Summaries</h3>
+    <div class='summary-text'><h4>EE753_Power_Plant_Design__Power Plant Design_organized_master_summary.md</h4># EE753_Power_Plant_Design - Power Plant Design_organized.pdf (44 pages) ## Pages 1-5 (Engine: gemini:gemini-3.5-flash-lite(vision)) ### Course: EE753 - Power Plant Design (8th Semester Examination Synthesis) --- ### 1. Complete Question Inventory & Marks Weightage The provided material contains two complete examination papers (2082 Shrawan and 2081 Chaitra) spanning Pages 1–5 of the course documents. #### Paper 1: 2082 Shrawan (Full Marks: 80, Pass Marks: 32, Time: 3 hrs) Q1. a) What is cogeneration? Where would such plant seem appropriate? [4] Q1. b) Describe principally the power estimation formula from a wind power plant. [4] Q1. c) Compare the electric power from hydropower with solar photovoltaic based power generation on the basis of reliability, grid-connection, efficiency, operating range and maintainability. Also consider the scenario in Nepalese context during comparison. [8] Q2. a) Discuss a suitable method for a short-term load forecasting. [4] Q2. b) Discuss transmission expansion planning considering suitable inputs to it and its outcome focusing on deregulated electricity market of a nation. [4] Q2. c) List down the various components of a medium head relatively higher discharge hydropower plant and mention their functions. [8] Q3. a) Discuss major factors to be considered during selection of a suitable generator in a hydropower project. [6] Q3. b) Compare brushless excitation system with static excitation system for a synchronous generator on the basis of schematic diagram, operating range, accessories required, cost and so on. [6] Q3. c) How would you determine suitable rating of a neutral grounding transformer during grounding of generator neutral? [4] Q4. a) What sort of generator circuit breaker would you recommend in a power plant and why? [6] Q4. b) List out the necessary protection schemes to be employed for a medium size generator in a power plant. [6] Q5. Comprehensive Hydropower Plant Design Numerical based on flow duration curve parameters (Q_{45\%}, head loss, efficiencies, generator sub-transient reactance, line parameters) spanning sub-parts (i) through (vi): (i) Electrical power output / installed capacity taking design discharge as Q_{45\%}. [3] (ii) Select numbers of units. [3] (iii) Select the type of turbine. [3] (iv) Show appropriate generator transformer scheme. [3] (v) Draw single line diagram showing number of units, generator, power transformer, station transformer and diesel generator for black start. [4] (vi) Calculate the rating of the transmission line side circuit breaker (HVCB) to be used in your design. [4] #### Paper 2: 2081 Chaitra (Full Marks: 80, Pass Marks: 32, Time: 3 hrs) Q1. a) Is biomass renewable? How about our firewood in Nepalese villages? Justify your answer with necessary arguments. [4] Q1. b) What do you mean by captive power generation? Discuss its needs. [4] Q1. c) Compare the operational characteristics of thermal and hydropower plant on the basis of reliability, grid connection, efficiency, operating range, economics and maintainability. [8] Q2. a) What is power system planning? Discuss in reference to deregulated electricity sectors of a nation. Also describe pros and cons of integration of two national or regional grids. [5+3] Q2. b) Make a sketch to show various components of medium head and relatively large discharge, medium size Pondage Run of River (PRoR) hydropower plant. Also, mention the functions of each component. [8] Q3. a) What is capability curve of a generator? Describe briefly. [4] Q3. b) Discuss working of a brushless excitation with necessary schematic diagram. When would you recommend using such excitation system? [6] Q3. c) What is neutral grounding transformer (NGT)? Also describe the steps to find optimal size of NGT. [2+4] Q4. a) Describe steps of grounding mat design in powerhouse or substation. [6] Q4. b) What is restricted earth fault protection? Illustrate its use with suitable diagram. [6] Q5. Comprehensive Hydropower Plant Design Numerical based on 2081 Chaitra flow duration curve data (Q_{45\%}, 300m gross head, 91% turbine efficiency, 97% generator efficiency, 99% transformer efficiency, 5% head loss, 10% riparian release, sub-transient reactance 21%, line parameters): (i) Installed capacity in MW taking design discharge as Q_{45\%}. [3] (ii) Select numbers of units. [3] (iii) Select the type of turbine. [3] (iv) Choose suitable generator transformer scheme. [3] (v) Draw single line diagram showing number of units, generator, power transformer, station transformer and diesel generator for black start. [4] (vi) Calculate the rating of the generator circuit breaker (GCB) to be used in your design. [4] --- ### 2. Complete Full-Mark Exam Solutions #### Solution to Q1. a (2082 Shrawan): Cogeneration Concept & Application Definition: Cogeneration (Combined Heat and Power - CHP) is the sequential generation of two different forms of useful energy (usually electrical/mechanical energy and thermal energy) from a single primary energy source (e.g., natural gas, biomass, coal). Appropriateness: Highly recommended in industries with simultaneous and continuous demands for electrical power and low-to-medium temperature process heat, such as: Sugar mills (using bagasse). Pulp and paper mills. Chemical and petrochemical complexes. District heating systems in cold climates. #### Solution to Q1. b (2082 Shrawan): Wind Power Estimation Formula Principle: The kinetic energy available in moving air mass per unit time defines the theoretical wind power: Mass flow rate: {m} = A v Kinetic Energy per second (Power): P_{ {wind}} = {1}{2} {m} v^2 = {1}{2} A v^3 Where = air density ( {kg/m}^3), A = rotor swept area ( r^2 in {m}^2), v = wind speed ( {m/s}). Actual Electrical Power: Factoring in the Betz Limit (C_{p, } = 16/27 0.593), mechanical efficiency ( _m), gearbox efficiency ( _g), and generator efficiency ( _{ {gen}}): P_{e} = {1}{2} A v^3 C_p( , ) _m _g _{ {gen}} #### Solution to Q1. c (2082 Shrawan) & Q1. c (2</div>
+  </div>
+
+  <div id="tab-graph" class="tab-content">
+    <h3>Concept Graph</h3>
+    <div class="graph-placeholder">
+      Full 3D J.A.R.V.I.S. concept network is in your local dashboard.<br>
+      Graph data: <code>data/graph.json</code> ({LINKS} links across all subjects).
+    </div>
+  </div>
+</main>
+<script>
+function showTab(tabId) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + tabId).classList.add('active');
+  document.querySelector('button[onclick="showTab(\'' + tabId + '\')"]').classList.add('active');
+}
+</script>
+
+</body>
+</html>

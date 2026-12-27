@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ELEC I — Advanced Power System Analysis | IOE Study Dashboard</title>
+<link rel="stylesheet" href="../static/css/style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>ELEC I — Advanced Power System Analysis</h1>
+    <p>IOE 8th Semester &bull; Free study materials</p>
+  </div>
+  <a href="../index.html" class="back-btn">← All Subjects</a>
+</header>
+
+<main class="container">
+  <div class="subject-header">
+    <h2>Advanced Power System Analysis</h2>
+    <span class="badge">1 concepts in graph</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('heatmap')">PYQ Heatmap</button>
+    <button class="tab-btn" onclick="showTab('formulas')">Formula Vault</button>
+    <button class="tab-btn" onclick="showTab('summaries')">Summaries</button>
+    <button class="tab-btn" onclick="showTab('graph')">Concept Graph</button>
+  </div>
+
+  <div id="tab-heatmap" class="tab-content active">
+    <h3>Chapter-wise PYQ Heatmap</h3>
+    <div class='empty-state'>No PYQ heatmap data yet for this subject.</div>
+  </div>
+
+  <div id="tab-formulas" class="tab-content">
+    <h3>Formula Vault</h3>
+    <div class='empty-state'>No formulas extracted yet for this subject.</div>
+  </div>
+
+  <div id="tab-summaries" class="tab-content">
+    <h3>Master Summaries</h3>
+    <div class='summary-text'><h4>ELEC_Adv_Power_System__APSA_elective2_master_summary.md</h4># CE_Engg_Professional_Practice - APSA_elective2.pdf (34 pages) ## Pages 1-5 (Engine: gemini:gemini-3.5-flash-lite(text)) ### 1. Exact Questions/Topics & Marks Weightage Based on the synthesized examination documents for CE_Engg_Professional_Practice (8th Semester Electrical Engineering): Q1. a) Midpoint Voltage, Current, Active & Reactive Power Derivation (Uncompensated Symmetrical Line): [8 Marks] Q1. b) Numerical on Transmission Line Power Flow & Series Capacitor Compensation: [8 Marks] Q2. a) Voltage Stability & P-V Curve Effects of Series/Shunt Compensation / OR Thyristor Controlled Reactor (TCR) Principle & X_{eff} Derivation: [8 Marks] Q2. b) Numerical on Fixed Capacitor Thyristor Controlled Reactor (FC-TCR) Net Reactance: [8 Marks] Q3. a) abc to dq0 Transformation / SSSC Principle & Additional Active Power Derivation: [8 Marks] Q3. b) Numerical on SSSC Power Flow / Synchronous Machine I_d, I_q Components: [6 - 8 Marks] Q4. a) Fast Decoupled Load Flow (FDLF) 1-Iteration / 2-Iteration 3-Bus Analysis: [10 - 16 Marks] Q4. b) UPFC Operating Principle & Extra Active/Reactive Power Mathematical Proof: [16 Marks] Q5. a) SSSC / STATCOM Numerical Analysis (Inverter Voltage, Power Loss, Reactive Power, Source Current): [10 - 16 Marks] --- ### 2. Complete, Full-Mark Exam Solutions #### Q1. a) Derivation for Midpoint Voltage, Current, Active (P), and Reactive (Q) Power of a Symmetrical Transmission Line System Parameters: Let sending end voltage {V}_S = V /2, receiving end voltage {V}_R = V - /2, total line reactance = X (neglecting resistance and shunt capacitance). Phasor Behavior: The midpoint voltage {V}_m acts as the voltage node bisecting the total phase angle . Thus, {V}_m = V_m 0^ . Current Flow ( {I}): {I} = { {V}_S - {V}_R}{jX} = {V ( /2) - V (- /2)}{jX} = {2jV ( /2)}{jX} = {2V}{X} ( { }{2} ) Midpoint Voltage ( {V}_m): {V}_m = {V}_R + {I} j ( {X}{2} ) = V (- { }{2} ) + [ {2V}{X} ( { }{2} ) ] j ( {X}{2} ) Using Euler's identity: {V}_m = V [ ( { }{2} ) - j ( { }{2} ) ] + j V ( { }{2} ) = V ( { }{2} ) Magnitude of Midpoint Voltage: V_m = V ( { }{2} {g} ) (Examiner Keyword: Voltage profile flattening). Active Power (P) and Reactive Power (Q) at any point (e.g., Receiving End): {S}_R = P + jQ = {V}_R {I}^ = (V - { }{2} ) ( {2V}{X} { }{2} )^ P = {V^2}{X} {and} Q = {2V^2}{X} ^2 ( { }{2} ) = {V^2}{X}(1 - ) --- #### Q2. a) Thyristor Controlled Reactor (TCR) Principle & Effective Reactance Derivation Operating Principle: A TCR consists of a fixed reactor in series with a bi-directional thyristor valve (anti-parallel thyristors). By varying the firing angle (90^ 180^ ), the conduction period = 2( - ) of the reactor current is controlled, continuously varying the fundamental RMS current and hence the effective inductive susceptance B_L( ). Mathematical Derivation of X_{eff}( ): The inductor current i_L(t) for a voltage v(t) = V_m ( t) with firing angle is given by: i_L(t) = {1}{L} _{ / }^{t} V_m ( t) dt = - {V_m}{ L} ( ( t) - ) The fundamental component of the TCR current I_{L1} is obtained via Fourier analysis: I_{L1} = {V_m}{ L} ( 1 - {2 }{ } - { (2 )}{ } ) Thus, the effective reactance X_{eff}( ) is: X_{eff}( ) = {V}{I_{L1}} = { L}{1 - {2 }{ } - { (2 )}{ }} --- #### Q3. b) Synchronous Machine d-q Axis Currents (I_d, I_q) Formulation Given three-phase stator currents: i_a = 250 ( t - ) i_b = 250 ( t - 120^ - ) i_c = 250 ( t - 240^ - ) Park's Transformation Matrix for d-q-0 (with rotor angle = t - ): {bmatrix} I_d \\ I_q \\ I_0 {bmatrix} = {2}{3} {bmatrix} & ( - 120^ ) & ( - 240^ ) \\ - & - ( - 120^ ) & - ( - 240^ ) \\ 1/2 & 1/2 & 1/2 {bmatrix} {bmatrix} i_a \\ i_b \\ i_c {bmatrix} Substituting = 30^ ( = t - 30^ ), we get: I_d = I_m (0^ ) = 250 1 = 250 { A} I_q = I_m (0^ ) = 250 0 = 0 { A} (Examiner Note: For balanced three-phase sinusoidal currents, direct and quadrature axis components reduce to direct peak current magnitude along d-axis). --- #### Q4. b) Unified Power Flow Controller (UPFC) Extra Active & Reactive Power Proof Principle: UPFC combines a STATCOM (Series converter via shunt transformer) and an SSSC (Series converter via series transformer) sharing a common DC link. It can simultaneously or independently control transmission line impedance, phase angle, and bus voltage. Derivation of Extra Power: Let uncompensated line active and reactive power be P_0 and Q_0. With a series injected voltage {V}_{se} = V_{se} e^{j( _{se})}, the modified sending end voltage becomes {V}_S' = {V}_S + {V}_{se}. The active power expression with series injection: P = {V_S V_R}{X} + {V_{se} V_R}{X} ( + ) Thus, the extra active power injected by UPFC is: P_{extra} = {V_{se} V_R}{X} ( + ) Similarly, the extra reactive power is derived by evaluating reactive components at the receiving end: Q_{extra} = {V_{se} V_R}{X} ( + ) (Examiner Keywords: Decoupled real/reactive power control, Voltage source converter, DC link capacitor). --- ### 3. Numerical Formulas, Standard Assumptions, Units, and Boundary Traps Transmission Line Reactance (X): X = L l = 2 f (L_{ {per km}} {Length in km}) Trap: Ensure inductance units are converted correctly (e.g., {mH/km} 10^{-3}). Active Power Flow (P): P = {V_S V_R}{X} Units: Megawatts (MW) or per-unit (pu). Series Capacitor Compensation Degree (k_{se}): X_{net} = X - X_c = (1 - k_{se})X Trap: Check whether percentage increase is relative to base uncompensated power: P = 0.10 P_1 P_2 = 1.10 P_1 X_{net} = {X}{1.10}. FC-TCR Effective Reactance: B_{net} = B_C - B_L( ) = C - {1}{ L} (1 - {2 }{ } - { (2 )}{ } ) X_{eff} = {1}{B_{net}} Trap: Firing angle must be in radians for trigonometric calculations. If X_{eff} > 0, it's inductive; if X_{eff} < 0, it's capacitive. STATCOM / Inverter Branch Current & Losses: {I}_{inv} = { {V}_S - {V}_{inv}}{R_{inv} + jX_{inv}} P_{loss} = 3 | {I}_{inv}|^2 R_{inv} --- ### 4. Final Required Lines FORMULAS: P = (Vs Vr / X) sin(delta); X_eff = (omega L) / (1 - (2alpha/pi) - (sin(2alpha)/pi)) ENTITIES: Thyristor Controlled Reactor, Unified Power Flow Co</div>
+  </div>
+
+  <div id="tab-graph" class="tab-content">
+    <h3>Concept Graph</h3>
+    <div class="graph-placeholder">
+      Full 3D J.A.R.V.I.S. concept network is in your local dashboard.<br>
+      Graph data: <code>data/graph.json</code> ({LINKS} links across all subjects).
+    </div>
+  </div>
+</main>
+<script>
+function showTab(tabId) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + tabId).classList.add('active');
+  document.querySelector('button[onclick="showTab(\'' + tabId + '\')"]').classList.add('active');
+}
+</script>
+
+</body>
+</html>

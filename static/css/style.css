@@ -1,0 +1,145 @@
+/* IOE Study Dashboard - J.A.R.V.I.S. Golden-Amber Style */
+* { box-sizing: border-box; }
+:root {
+  --bg: #050301;
+  --surface: #0c0802;
+  --surface-alt: #1a1205;
+  --ink: #fef3c7;
+  --muted: #d97706;
+  --border: #78350f;
+  --primary: #f59e0b;
+  --primary-glow: #fbbf24;
+  --amber: #b45309;
+  --green: #15803d;
+  --shadow: 0 0 20px rgba(245, 158, 11, 0.15);
+}
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Segoe UI Emoji", sans-serif;
+  background: radial-gradient(circle at 50% 48%, #2b1a04 0%, #110a02 50%, #050301 100%);
+  color: var(--ink);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(18, 11, 2, 0.9);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  backdrop-filter: blur(6px);
+}
+.brand h1 { margin: 0; font-size: 17px; font-weight: 800; color: #fbbf24; letter-spacing: -0.5px; }
+.brand p { margin: 2px 0 0; font-size: 11px; color: #d97706; }
+.stats { display: flex; gap: 14px; font-size: 11px; color: #d97706; font-family: Consolas, monospace; }
+.stats .stat { background: rgba(24, 15, 3, 0.8); border: 1px solid rgba(245, 158, 11, 0.5); padding: 4px 10px; border-radius: 6px; color: #fbbf24; }
+.back-btn {
+  padding: 8px 14px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface); color: #fbbf24; text-decoration: none;
+  font-size: 12px; font-weight: 700;
+}
+.back-btn:hover { background: var(--primary); color: #090601; border-color: var(--primary); }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 20px 24px 60px; }
+.hero { text-align: center; margin-bottom: 24px; }
+.hero h2 { font-size: 24px; margin: 0 0 6px; color: #fbbf24; }
+.hero p { color: #d97706; margin: 0; }
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+.course-card {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+.course-card::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--primary), transparent);
+  opacity: 0; transition: opacity 0.15s;
+}
+.course-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(245, 158, 11, 0.12);
+  border-color: var(--primary);
+}
+.course-card:hover::before { opacity: 1; }
+.course-card .card-body { z-index: 2; position: relative; }
+.course-code {
+  display: inline-block;
+  font-size: 10px; font-weight: 800;
+  background: rgba(245, 158, 11, 0.15); color: var(--primary);
+  padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; border: 1px solid rgba(245, 158, 11, 0.3);
+}
+.course-title { margin: 0 0 10px; font-size: 15px; font-weight: 700; color: #fef3c7; }
+.course-stats { display: flex; gap: 8px; font-size: 11px; color: #d97706; }
+.stat-num { color: #fbbf24; font-weight: 800; }
+
+.info { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--border); }
+.info h3 { font-size: 13px; color: #d97706; margin-top: 0; text-transform: uppercase; letter-spacing: 0.5px; }
+.info ul { color: #b45309; margin: 6px 0 12px; padding-left: 20px; }
+.info li { margin: 3px 0; font-size: 12.5px; }
+
+/* Subject page */
+.subject-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+.subject-header h2 { margin: 0; font-size: 20px; color: #fbbf24; }
+.badge { font-size: 10px; background: rgba(245, 158, 11, 0.15); color: #fbbf24; padding: 3px 10px; border-radius: 999px; font-weight: 700; border: 1px solid rgba(245, 158, 11, 0.3); }
+
+.tabs { display: flex; gap: 6px; margin-bottom: 18px; flex-wrap: wrap; }
+.tab-btn {
+  padding: 8px 16px; border: 1px solid var(--border); background: var(--surface);
+  color: #d97706; border-radius: 7px; cursor: pointer; font-size: 12px; font-weight: 700;
+}
+.tab-btn.active { background: var(--primary); color: #090601; border-color: var(--primary); }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 13px; }
+th { background: var(--surface-alt); color: #fbbf24; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(245, 158, 11, 0.05); }
+.hits { font-weight: 800; color: var(--primary-glow); }
+
+.summary-text { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 14px; white-space: pre-wrap; font-size: 13px; color: #e2e8f0; }
+.summary-text h4 { margin: 0 0 8px; font-size: 13px; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; }
+
+.graph-placeholder { background: var(--surface); border: 1px dashed var(--border); border-radius: 8px; padding: 40px 20px; text-align: center; color: #d97706; font-size: 12px; }
+
+.empty-state { text-align: center; color: #9a6b1e; padding: 30px; font-size: 12.5px; }
+
+/* KPI row */
+.kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 24px; }
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+}
+.kpi-card .k-label { font-size: 10px; font-weight: 800; text-transform: uppercase; color: #d97706; letter-spacing: 0.5px; margin-bottom: 6px; }
+.kpi-card .k-val { font-size: 22px; font-weight: 800; color: #fbbf24; font-family: Consolas, monospace; }
+.kpi-card .k-sub { font-size: 11px; color: #9a6b1e; margin-top: 4px; }
+
+@media (max-width: 640px) {
+  .container { padding: 14px 16px 50px; }
+  .topbar { flex-direction: column; align-items: flex-start; }
+  .stats { justify-content: space-between; width: 100%; margin-top: 8px; }
+  .hero h2 { font-size: 20px; }
+}

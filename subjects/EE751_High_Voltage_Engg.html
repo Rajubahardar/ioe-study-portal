@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EE 751 — High Voltage Engineering | IOE Study Dashboard</title>
+<link rel="stylesheet" href="../static/css/style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>EE 751 — High Voltage Engineering</h1>
+    <p>IOE 8th Semester &bull; Free study materials</p>
+  </div>
+  <a href="../index.html" class="back-btn">← All Subjects</a>
+</header>
+
+<main class="container">
+  <div class="subject-header">
+    <h2>High Voltage Engineering</h2>
+    <span class="badge">1 concepts in graph</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('heatmap')">PYQ Heatmap</button>
+    <button class="tab-btn" onclick="showTab('formulas')">Formula Vault</button>
+    <button class="tab-btn" onclick="showTab('summaries')">Summaries</button>
+    <button class="tab-btn" onclick="showTab('graph')">Concept Graph</button>
+  </div>
+
+  <div id="tab-heatmap" class="tab-content active">
+    <h3>Chapter-wise PYQ Heatmap</h3>
+    <div class='empty-state'>No PYQ heatmap data yet for this subject.</div>
+  </div>
+
+  <div id="tab-formulas" class="tab-content">
+    <h3>Formula Vault</h3>
+    <div class='empty-state'>No formulas extracted yet for this subject.</div>
+  </div>
+
+  <div id="tab-summaries" class="tab-content">
+    <h3>Master Summaries</h3>
+    <div class='summary-text'><h4>EE751_High_Voltage_Engg__High Voltage Engineering_master_summary.md</h4># EE751_High_Voltage_Engg - High Voltage Engineering.pdf (28 pages) ## Pages 1-5 (Engine: gemini:gemini-3.5-flash-lite(vision)) Welcome to EE751 High Voltage Engineering. As your professor, I have synthesized the core examination patterns, derivations, and numerical methodologies across the attached foundational curriculum (Pages 1–5) to ensure you secure a gold-medal grade ( 90\%). --- ### 1. State Every Exact Question/Topic & Marks Weightage Module 1: HVDC vs. HVAC, Flexible AC Transmission (FACTS), Touch & Step Potentials Emerging electrical energy storage technologies [4 Marks] FACTS and HVDC in Nepal's power sector [2+2 Marks] Touch potential and step potential: concepts, figures, prevention, and effect minimization [4+4 Marks] Criteria for choosing HVDC/HVAC based on cost, power, and length [6 Marks] Earth resistivity definition and measurement [1+3 Marks] Physiological effects of electric shock; DC vs. AC and frequency comparison [3+3 Marks] Module 2: Overvoltages, Transients, Travelling Waves, and Insulation Coordination No-load sending-end voltage & voltage rise (Long line vs. nominal -model) [8 Marks] Propagation velocity, surge impedance, attenuation factor, and open-end voltage [8 Marks] Tower top potential and insulator string voltage under lightning strike [8 Marks] Switching surges: derivation of maximum overvoltage magnitude, condition, and R, L, C effects [8 Marks] Temporary overvoltage in p.u. with and without line resistance [8 Marks] Insulation coordination: BIL matching, protective ratio, and separation distance [4 to 8 Marks] Interruption of low inductive current / current chopping overvoltage [4 Marks] Surge transfer through transformers and cable alternatives [8 Marks] Refraction and reflection of traveling waves at junctions [8 Marks] Module 3: Corona, Radio Interference (RI), Audible Noise (AN), and Electrostatics CIGRE formula for RI evaluation of 765 { kV} lines [8 Marks] Capacitance and charge matrices for 3-phase bundled lines (untransposed & transposed) [8 to 10 Marks] Empirical formulas for Acoustic Noise (AN) / Sound Pressure Level (SPL) [8 Marks] Module 4: Breakdown Mechanisms in Gaseous, Liquid, and Solid Dielectrics Townsend’s primary ionization coefficient ( ) determination from steady-state current [8 Marks] Internal discharges in solid insulation with embedded air bubbles [3 to 8 Marks] Breakdown mechanisms in solid dielectrics (Intrinsic, Electromechanical, Thermal, Treeing, and Tracking) [8 Marks] Pure and commercial liquid dielectrics and breakdown mechanisms [8 Marks] Gas/liquid impurity monitoring [8 Marks] Module 5: High Voltage Testing, Measurements, and Diagnostics General tests on high voltage equipment; measurement via resistance divider and micro-ammeter [4+4 Marks] Routine insulation testing and leakage current diagnostic interpretation [3+5 Marks] Construction and working principle of electrostatic voltmeter [8 Marks] --- ### 2. Complete, Full-Mark Exam Solutions #### Derivation: Maximum Switching Overvoltage Magnitude Starting Equation: V_c(t) = (E - V_0) [1 - e^{- t} { { ^2 + ^2}}{ } ( t - ) ] + V_0 {where } = { }{ }, \ = {R}{2L}, \ = { _0^2 - ^2} 1. Differentiate V_c(t) with respect to time t to find the critical time t_{max} corresponding to the peak overvoltage: {dV_c(t)}{dt} = 0 ( t_{max} - ) = 0 t_{max} - = k (k=0, 1, 2 ) For the first peak (k=0): t_{max} = = ^{-1} ( { }{ } ) 2. Substitute t_{max} back into V_c(t): ( t_{max} - ) = (0) = 1 V_{c,max} = (E - V_0) [1 - e^{- t_{max}} { { ^2+ ^2}}{ } ] + V_0 3. Examiner Keywords: Damping factor ( ), Undamped natural frequency ( _0), Trapped charge voltage (V_0), Transient overshoot. 4. Effect of Parameters: Increasing R: Increases damping factor , which causes faster decay of oscillations but increases the peak of the first half-cycle if critically tuned. Increasing L: Decreases natural frequency _0, lengthening the transient duration. Increasing C: Lowers surge impedance and reduces transient overvoltage peaks. --- #### Touch Potential and Step Potential Analysis Definitions (Examiner Keywords): Touch Potential: The potential difference between a grounded metallic structure (e.g., tower body) and the surface potential of the earth at a distance of 1 { m} touched by a person's hand. Step Potential: The potential difference between a person's feet, spaced at a distance of 1 { m} apart, during ground current dissipation. Mathematical Modeling: Current flowing into earth I_g through footing resistance R_t produces a hemispherical potential distribution: V(x) = { I_g}{2 x} {Step Potential } V_{step} = V(x) - V(x + 1.0) Prevention & Mitigation: Install high-resistivity surface layers (crushed rock/gravel mats, > 3000\ {m}) to increase foot-contact resistance. Use interconnected underground copper ground mats / counterpoise conductors to equalize surface potential gradients. --- ### 3. Numerical Frameworks, Formulas, Boundaries, and Traps #### Numerical Type A: Travelling Waves & Attenuation (Module 2) Exact Formula Sequence: 1. Velocity of propagation: v = {1}{ {l c}} 2. Surge (Characteristic) Impedance: Z_0 = { {l}{c}} 3. Attenuation factor over distance x: a = e^{- {r}{2 Z_0} x} 4. Open-end voltage surge reflection: V_{open} = 2 V_{incident} Standard Assumptions: Line is lossless unless r and g are explicitly provided. Units: l in {H/km}, c in {F/km}, r in / {km}, x in {km}. Boundary Traps: Ensure unit consistency (convert {nF} to {F} and {mH} to {H}) before taking square roots. #### Numerical Type B: Capacitance & Charge Matrices (Module 3) Exact Formula Sequence: Potential coefficients P_{ij}: P_{ii} = {1}{2 _0} ( {2H_i}{R_{eq}} ), P_{ij} = {1}{2 _0} ( {D_{ij}}{d_{ij}} ) Where R_{eq} = (r B^{N-1})^{ {1}{N}} for N-conductor bundles with bundle spacing B. Invert the Maxwell Potential Coefficient Matrix [P] to obtain the Capacitance Matrix: [C] = [P]^{-1}. Charge Matrix: [Q] = [C][V]. Standard Assumptions: Perfect earth plane imaging method (ground plane distance = 2H). Units: Distances in</div>
+  </div>
+
+  <div id="tab-graph" class="tab-content">
+    <h3>Concept Graph</h3>
+    <div class="graph-placeholder">
+      Full 3D J.A.R.V.I.S. concept network is in your local dashboard.<br>
+      Graph data: <code>data/graph.json</code> ({LINKS} links across all subjects).
+    </div>
+  </div>
+</main>
+<script>
+function showTab(tabId) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + tabId).classList.add('active');
+  document.querySelector('button[onclick="showTab(\'' + tabId + '\')"]').classList.add('active');
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IOE Study Dashboard - J.A.R.V.I.S. Core</title>
+<link rel="stylesheet" href="static/css/style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>IOE Study Dashboard</h1>
+    <p>J.A.R.V.I.S. Golden-Amber Core &bull; Free for IOE Students</p>
+  </div>
+  <div class="stats" id="topStats">
+    <span class="stat">Concepts: <span id="statNodes">0</span></span>
+    <span class="stat">Links: <span id="statLinks">0</span></span>
+    <span class="stat">Subjects: 8</span>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h2>Choose Your Subject</h2>
+    <p>Chapter-wise PYQs, formula vault, master summaries &mdash; built from your own Second Brain data.</p>
+  </section>
+
+  <div class="kpi-row" id="kpiRow"></div>
+
+  <div class="course-grid" id="courseGrid"></div>
+
+  <section class="info">
+    <h3>What's inside</h3>
+    <ul>
+      <li><b>PYQ Heatmaps</b> &mdash; chapter-wise past questions sorted by exam frequency</li>
+      <li><b>Formula Vault</b> &mdash; extracted equations per subject</li>
+      <li><b>Master Summaries</b> &mdash; synthesized chapter notes</li>
+      <li><b>Concept Graph</b> &mdash; 1,900+ linked concepts across all subjects</li>
+    </ul>
+    <p><small>Built from your local Second Brain data. No login, no fees, always free.</small></p>
+  </section>
+</main>
+
+<script>
+const COURSES = [
+  {"id": "EE751_High_Voltage_Engg",       "code": "EE 751", "title": "High Voltage Engineering"},
+  {"id": "EE753_Power_Plant_Design",      "code": "EE 753", "title": "Power Plant Design"},
+  {"id": "EE754_TnD_System_Design",       "code": "EE 754", "title": "Transmission & Distribution Design"},
+  {"id": "ELEC_Adv_Power_System",         "code": "ELEC I", "title": "Advanced Power System Analysis"},
+  {"id": "ELEC_Artificial_Neural_Networks", "code": "ELEC II", "title": "Artificial Neural Networks (ANN)"},
+  {"id": "ELEC_Micro_Hydro_Power",        "code": "ELEC III", "title": "Micro-Hydro Power"},
+  {"id": "CE_Engg_Professional_Practice", "code": "CE 752", "title": "Engineering Professional Practice"},
+  {"id": "EE755_Project_Part_B",          "code": "EE 755", "title": "Project (Part B)"},
+];
+
+async function loadJSON(path) {
+  try {
+    const res = await fetch(path + "?v=" + Date.now());
+    return await res.json();
+  } catch (e) {
+    return null;
+  }
+}
+
+async function init() {
+  const [graph, heatIndex, formulaIndex, summaryIndex] = await Promise.all([
+    loadJSON("data/graph.json"),
+    loadJSON("data/heatmaps_index.json"),
+    loadJSON("data/formulas_index.json"),
+    loadJSON("data/summaries_index.json"),
+  ]);
+
+  const nodes = (graph && graph.nodes) ? graph.nodes : [];
+  const links = (graph && graph.links) ? graph.links : [];
+  document.getElementById("statNodes").textContent = nodes.length;
+  document.getElementById("statLinks").textContent = links.length;
+
+  const hmBySubj = new Map();
+  if (heatIndex) heatIndex.forEach(h => hmBySubj.set(h.subject, h.items));
+  const fmBySubj = new Map();
+  if (formulaIndex) formulaIndex.forEach(f => fmBySubj.set(f.subject, f.items));
+  const smBySubj = new Map();
+  if (summaryIndex) summaryIndex.forEach(s => smBySubj.set(s.subject, s));
+
+  // KPI row per subject
+  const kpiRow = document.getElementById("kpiRow");
+  let kpiHtml = "";
+  for (const c of COURSES) {
+    const hm = hmBySubj.get(c.id) || [];
+    const fm = fmBySubj.get(c.id) || [];
+    const sm = smBySubj.get(c.id) || [];
+    const totalItems = hm.length + fm.length + sm.length;
+    kpiHtml += `
+      <div class="kpi-card">
+        <div class="k-label">${c.code}</div>
+        <div class="k-val" id="kpi-${c.id}">${totalItems}</div>
+        <div class="k-sub">${c.title}</div>
+      </div>
+    `;
+  }
+  kpiRow.innerHTML = kpiHtml;
+
+  // Course cards
+  const grid = document.getElementById("courseGrid");
+  let cardsHtml = "";
+  for (const c of COURSES) {
+    const hm = hmBySubj.get(c.id) || [];
+    const fm = fmBySubj.get(c.id) || [];
+    const sm = smBySubj.get(c.id) || [];
+    cardsHtml += `
+      <a href="subjects/${c.id}.html" class="course-card">
+        <div class="card-body">
+          <span class="course-code">${c.code}</span>
+          <h3 class="course-title">${c.title}</h3>
+          <div class="course-stats">
+            <span class="stat"><span class="stat-num">${hm.length}</span> PYQ</span>
+            <span class="stat"><span class="stat-num">${fm.length}</span> Formula</span>
+            <span class="stat"><span class="stat-num">${sm.length}</span> Summary</span>
+          </div>
+        </div>
+      </a>
+    `;
+  }
+  grid.innerHTML = cardsHtml;
+}
+
+init();
+</script>
+
+</body>
+</html>

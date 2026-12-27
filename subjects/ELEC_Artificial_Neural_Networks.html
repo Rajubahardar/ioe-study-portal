@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ELEC II — Artificial Neural Networks (ANN) | IOE Study Dashboard</title>
+<link rel="stylesheet" href="../static/css/style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>ELEC II — Artificial Neural Networks (ANN)</h1>
+    <p>IOE 8th Semester &bull; Free study materials</p>
+  </div>
+  <a href="../index.html" class="back-btn">← All Subjects</a>
+</header>
+
+<main class="container">
+  <div class="subject-header">
+    <h2>Artificial Neural Networks (ANN)</h2>
+    <span class="badge">0 concepts in graph</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('heatmap')">PYQ Heatmap</button>
+    <button class="tab-btn" onclick="showTab('formulas')">Formula Vault</button>
+    <button class="tab-btn" onclick="showTab('summaries')">Summaries</button>
+    <button class="tab-btn" onclick="showTab('graph')">Concept Graph</button>
+  </div>
+
+  <div id="tab-heatmap" class="tab-content active">
+    <h3>Chapter-wise PYQ Heatmap</h3>
+    <div class='empty-state'>No PYQ heatmap data yet for this subject.</div>
+  </div>
+
+  <div id="tab-formulas" class="tab-content">
+    <h3>Formula Vault</h3>
+    <div class='empty-state'>No formulas extracted yet for this subject.</div>
+  </div>
+
+  <div id="tab-summaries" class="tab-content">
+    <h3>Master Summaries</h3>
+    <div class='empty-state'>No summary notes available yet for this subject.</div>
+  </div>
+
+  <div id="tab-graph" class="tab-content">
+    <h3>Concept Graph</h3>
+    <div class="graph-placeholder">
+      Full 3D J.A.R.V.I.S. concept network is in your local dashboard.<br>
+      Graph data: <code>data/graph.json</code> ({LINKS} links across all subjects).
+    </div>
+  </div>
+</main>
+<script>
+function showTab(tabId) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + tabId).classList.add('active');
+  document.querySelector('button[onclick="showTab(\'' + tabId + '\')"]').classList.add('active');
+}
+</script>
+
+</body>
+</html>
